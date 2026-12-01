@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "test": "jest --runInBand",
     "start:dev": "nest start --watch",
     "start": "node dist/main.js",
     "prisma:generate": "prisma generate",
@@ -33,10 +34,14 @@
   "devDependencies": {
     "@nestjs/cli": "^11.0.0",
     "@types/bcrypt": "^6.0.0",
+    "@types/jest": "^29.5.14",
+    "@jest/globals": "^29.7.0",
     "@types/node": "^22.0.0",
     "@types/passport-jwt": "^4.0.1",
+    "jest": "^29.7.0",
     "prisma": "^6.19.3",
     "ts-node": "^10.9.2",
+    "ts-jest": "^29.2.5",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   },

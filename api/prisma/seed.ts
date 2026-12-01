@@ -43,6 +43,8 @@ const books: Record<string, { title: string; author: string; publishedYear: numb
 async function main() {
   console.log('Seeding...');
 
+  await prisma.booking.deleteMany();
+  await prisma.borrowRequest.deleteMany();
   await prisma.review.deleteMany();
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
@@ -56,6 +58,14 @@ async function main() {
       { email: 'patron@example.com', name: 'Pat Patron', role: Role.PATRON, password },
     ],
   });
+
+  for (const space of [
+    { name: 'Quiet study room', capacity: 1 },
+    { name: 'Group study room', capacity: 6 },
+    { name: 'Computer workstation', capacity: 1 },
+  ]) {
+    await prisma.space.upsert({ where: { name: space.name }, update: space, create: space });
+  }
 
   for (const genre of genres) {
     await prisma.genre.create({
